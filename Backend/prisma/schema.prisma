@@ -1,0 +1,79 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  nama      String
+  email     String   @unique
+  password  String   
+  createdAt DateTime @default(now())
+}
+
+// Model untuk Tipe Properti (Rumah, Apartemen, Ruko)
+model Category {
+  id         String     @id @default(uuid())
+  name       String     @unique
+  properties Property[] // Relasi: 1 Kategori bisa punya BANYAK Properti
+}
+
+// Model untuk Agen Properti
+model Agent {
+  id         String     @id @default(uuid())
+  nama       String
+  email      String     @unique
+  nomor_wa   String
+  properties Property[] // Relasi: 1 Agen bisa handle BANYAK Properti
+}
+
+// Model inti: Properti itu sendiri
+model Property {
+  id              String    @id @default(uuid())
+  nama_properti   String
+  deskripsi       String    @db.Text
+  harga           BigInt    
+  lokasi          String
+  kamar_tidur     Int
+  kamar_mandi     Int
+  luas_bangunan   Int       // dalam m2
+  luas_tanah      Int       // dalam m2
+  image_url       String    
+  createdAt       DateTime  @default(now())
+
+  // Kunci Relasi (Foreign Keys)
+  categoryId String
+  agentId    String
+
+  // Definisi Relasi
+  category Category @relation(fields: [categoryId], references: [id])
+  agent    Agent    @relation(fields: [agentId], references: [id])
+
+  inquiries Inquiry[]
+}
+
+// Model untuk "Leads" / Form "Saya Tertarik"
+model Inquiry {
+  id              String   @id @default(uuid())
+  nama_customer   String
+  email           String
+  nomor_wa        String
+  pesan           String?  @db.Text // Tanda '?' artinya opsional
+  createdAt       DateTime @default(now())
+
+  // Kunci Relasi (Foreign Keys)
+  propertyId String
+
+  // Definisi Relasi
+  property Property @relation(fields: [propertyId], references: [id])
+}
