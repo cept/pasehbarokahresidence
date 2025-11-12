@@ -8,7 +8,8 @@
     "start": "node index.js",
     "dev": "nodemon index.js",
     "migrate:dev": "dotenv -e .env -- npx prisma migrate dev",
-    "prisma:seed": "dotenv -e .env -- node prisma/seed.js"
+    "prisma:seed": "dotenv -e .env -- node prisma/seed.js",
+    "db:reset": "dotenv -e .env -- npx prisma migrate reset"
   },
   "keywords": [],
   "author": "",
@@ -20,7 +21,9 @@
     "cors": "^2.8.5",
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
-    "jsonwebtoken": "^9.0.2"
+    "express-validator": "^7.3.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2"
   },
   "devDependencies": {
     "dotenv-cli": "^11.0.0",

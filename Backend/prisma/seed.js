@@ -21,9 +21,11 @@ async function main() {
   const kategoriRumah = await prisma.category.create({
     data: { name: 'Rumah' },
   });
+
   const kategoriRuko = await prisma.category.create({
     data: { name: 'Ruko' },
   });
+  
   console.log('Berhasil membuat kategori.');
 
   // 3. Buat Dummy Agen

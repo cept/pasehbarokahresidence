@@ -58,8 +58,9 @@ model Property {
   // Definisi Relasi
   category Category @relation(fields: [categoryId], references: [id])
   agent    Agent    @relation(fields: [agentId], references: [id])
-
   inquiries Inquiry[]
+
+  images   PropertyImage[]
 }
 
 // Model untuk "Leads" / Form "Saya Tertarik"
@@ -76,4 +77,17 @@ model Inquiry {
 
   // Definisi Relasi
   property Property @relation(fields: [propertyId], references: [id])
+}
+
+// Model untuk Galeri Gambar
+model PropertyImage {
+  id         String   @id @default(uuid())
+  url        String   // Nama file gambar (misal: "gambar-dapur.jpg")
+  createdAt  DateTime @default(now())
+
+  // Relasi kembali ke Property
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  
+  @@index([propertyId])
 }
