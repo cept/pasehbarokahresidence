@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { MdCalculate } from 'react-icons/md'
 
-const inputClass = "block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white";
+const inputClass = "block w-full p-2 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white";
 const labelClass = "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1";
 
 const MortgageCalculator = ({ hargaProperti }) => {

@@ -9,6 +9,10 @@ import {
   MdOutlineCategory 
 } from 'react-icons/md';
 
+import { 
+    BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell 
+} from 'recharts';
+
 const StatCard = ({ title, value, icon, bgColor, iconColor }) => (
   <div className="rounded-lg bg-white dark:bg-gray-800 p-6 shadow-md transition-shadow duration-300 hover:shadow-xl">
     <div className="flex items-center justify-between">
@@ -35,6 +39,9 @@ const AdminDashboardPage = () => {
   const [stats, setStats] = useState(null); 
   const [loading, setLoading] = useState(true);
 
+  const [analyticsData, setAnalyticsData] = useState([]);
+  const [analyticsLoading, setAnalyticsLoading] = useState(true);
+
   useEffect(() => {
     const fetchStats = async () => {
       setLoading(true);
@@ -48,7 +55,22 @@ const AdminDashboardPage = () => {
         setLoading(false);
       }
     };
+
+    const fetchAnalytics = async () => {
+        setAnalyticsLoading(true);
+        try {
+            const res = await api.get('/admin/analytics/visitors');
+            setAnalyticsData(res.data);
+        } catch (error) {
+            console.error('Gagal fetch analytics:', error);
+            toast.error('Gagal memuat data pengunjung.');
+        } finally {
+            setAnalyticsLoading(false);
+        }
+    };
+
     fetchStats();
+    fetchAnalytics();
   }, []);
 
   const formatValue = (value) => {
@@ -113,9 +135,59 @@ const AdminDashboardPage = () => {
               <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
                 Property View Analytics
               </h2>
-              <div className="h-80 rounded bg-gray-100 dark:bg-gray-700 flex items-center justify-center">
-                <p className="text-gray-500">[Chart Placeholder]</p>
-              </div>
+                {analyticsLoading ? (
+                  <div className="h-80 flex items-center justify-center">
+                      <Spinner />
+                  </div>
+                ) : (
+                  <div className="w-full min-w-0 bg-white dark:bg-gray-800 rounded-lg p-4">
+                      <ResponsiveContainer width="100%" aspect={2.5}>
+                        <BarChart
+                            layout="vertical" // Bar Horizontal
+                            data={analyticsData}
+                            margin={{ top: 5, right: 30, left: 40, bottom: 5 }}
+                        >
+                            <CartesianGrid strokeDasharray="3 3" horizontal={false} strokeOpacity={0.2} />
+                            
+                            {/* YAxis menampilkan Nama Kota */}
+                            <XAxis type="number" fontSize={12} />
+                            <YAxis 
+                              dataKey="name" 
+                              type="category" 
+                              width={100} // Beri ruang untuk nama kota yang panjang
+                              fontSize={12} 
+                              tick={{fill: '#6b7280'}} // Warna teks abu-abu
+                            />
+                            
+                            <Tooltip 
+                                cursor={{fill: 'transparent'}}
+                                contentStyle={{ 
+                                    backgroundColor: '#fff', 
+                                    borderRadius: '8px',
+                                    border: 'none',
+                                    boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
+                                }} 
+                            />
+                            <Legend />
+                            
+                            {/* Bar Chart */}
+                            <Bar 
+                              dataKey="visitors" 
+                              name="Jumlah Pengunjung" 
+                              fill="#3b82f6" // Warna Biru
+                              radius={[0, 4, 4, 0]} // Sudut membulat di ujung kanan
+                              barSize={20} // Ketebalan batang
+                            >
+                              {/* Opsional: Membuat warna warni per kota */}
+                              {analyticsData.map((entry, index) => (
+                                  <Cell key={`cell-${index}`} fill={['#3b82f6', '#10b981', '#8b5cf6', '#f59e0b'][index % 4]} />
+                              ))}
+                            </Bar>
+                        </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                )}
+              
             </div>
 
             {/* Placeholder untuk Aktivitas Terbaru */}

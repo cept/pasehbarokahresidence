@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { FaFacebook, FaInstagram, FaWhatsapp } from 'react-icons/fa'
+import { FaInstagram, FaWhatsapp, FaEnvelope } from 'react-icons/fa'
 
 const Footer = () => {
   return (
@@ -10,7 +10,7 @@ const Footer = () => {
             
             {/* Kolom 1: Tentang Perusahaan */}
             <div>
-              <h3 className="text-lg font-semibold text-white">Paseh Barokah</h3>
+              <h3 className="text-lg font-semibold text-white">Paseh Barokah Residence</h3>
               <p className="mt-4 text-sm text-gray-400">
                 Membantu Anda menemukan properti impian dengan proses yang mudah,
                 aman, dan terpercaya di lokasi terbaik.
@@ -29,17 +29,30 @@ const Footer = () => {
 
             {/* Kolom 3: Hubungi Kami / Media Sosial */}
             <div>
-              <h3 className="text-lg font-semibold text-white">Hubungi Kami</h3>
+              <h3 id='contact' className="text-lg font-semibold text-white">Hubungi Kami</h3>
               <div className="mt-4 flex space-x-6">
-                <a href="#" className="text-gray-400 hover:text-white">
-                  <span className="sr-only">Facebook</span>
-                  <FaFacebook className="h-6 w-6" />
+                <a 
+                  href="mailto:email@creedaventus212@gmail.com" 
+                  className="text-gray-400 hover:text-white"
+                >
+                  <span className="sr-only">Email</span>
+                  <FaEnvelope className="h-6 w-6" />
                 </a>
-                <a href="#" className="text-gray-400 hover:text-white">
+                <a 
+                  href="https://www.instagram.com/pasehbarokahresidence.official/"
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-white"
+                >
                   <span className="sr-only">Instagram</span>
                   <FaInstagram className="h-6 w-6" />
                 </a>
-                <a href="#" className="text-gray-400 hover:text-white">
+                <a 
+                  href="https://wa.me/6283817332570"
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-white"
+                >
                   <span className="sr-only">WhatsApp</span>
                   <FaWhatsapp className="h-6 w-6" />
                 </a>

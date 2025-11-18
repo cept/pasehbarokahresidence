@@ -4,3 +4,4 @@
 # Environtment
 .env
 /generated/prisma
+google-analytics-key.json

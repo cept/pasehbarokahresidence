@@ -55,13 +55,13 @@ const Navbar = () => {
             <div className="shrink-0">
               <Link to="/" className="flex items-center">
                 <img
-                  className="h-10 w-auto" // Atur tinggi logo (misal: 32px), lebar akan otomatis
-                  src={logo} // Gunakan logo yang sudah diimpor
-                  alt="Paseh Barokah Logo" // Teks alternatif untuk aksesibilitas
+                  className="h-10 w-auto"
+                  src={logo} 
+                  alt="Paseh Barokah Logo"
                 />
                 {/* Beri jarak antara logo dan teks */}
-                <span className="ml-3 text-2xl font-bold text-primary dark:text-primary">
-                  Paseh Barokah
+                <span className="ml-3 text-xl font-bold text-primary dark:text-primary">
+                  Paseh Barokah Residence
                 </span>
               </Link>
             </div>
